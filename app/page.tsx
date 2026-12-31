@@ -311,7 +311,7 @@ export default function Home() {
                 </ul>
                 <p className="text-slate-600 leading-relaxed mb-6">Each engagement can be tailored to your audience and goals. Let&apos;s explore how I can contribute to your next event.</p>
                 <Button asChild size="lg" className="bg-slate-900 text-white hover:bg-slate-800 rounded-full px-8 h-14 text-base">
-                  <a href="mailto:jordanalaporte@gmail.com?subject=Speaking%20Engagement%20Inquiry">Inquire About Speaking</a>
+                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer">Inquire About Speaking</a>
                 </Button>
               </div>
               <div className="w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0">
