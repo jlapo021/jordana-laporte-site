@@ -26,6 +26,7 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetClose,
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet";
@@ -38,13 +39,26 @@ import {
 export default function Home() {
   const bookingUrl = "https://koalendar.com/e/introductory-call-with-jordana";
 
-  const NavLinks = ({ className = "" }) => (
+  const navItems = [
+    { href: "#about", label: "About Me" },
+    { href: "#coaching", label: "Coaching" },
+    { href: "#speaking", label: "Speaking" },
+    { href: "#testimonials", label: "Testimonials" },
+    { href: "#faq", label: "FAQ" },
+    { href: "#contact", label: "Contact" },
+  ];
+
+  const NavLinks = ({ className = "", mobile = false }) => (
     <div className={className}>
-      <a href="#about" className="hover:text-slate-900 transition-colors">About Me</a>
-      <a href="#coaching" className="hover:text-slate-900 transition-colors">Coaching Services</a>
-      <a href="#testimonials" className="hover:text-slate-900 transition-colors">Testimonials</a>
-      <a href="#faq" className="hover:text-slate-900 transition-colors">FAQ</a>
-      <a href="#contact" className="hover:text-slate-900 transition-colors">Contact</a>
+      {navItems.map(({ href, label }) =>
+        mobile ? (
+          <SheetClose asChild key={href}>
+            <a href={href} className="hover:text-slate-900 transition-colors">{label}</a>
+          </SheetClose>
+        ) : (
+          <a key={href} href={href} className="hover:text-slate-900 transition-colors whitespace-nowrap">{label}</a>
+        )
+      )}
     </div>
   );
 
@@ -65,8 +79,8 @@ export default function Home() {
           </div>
           
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-            <NavLinks className="flex items-center gap-8" />
+          <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+            <NavLinks className="flex items-center gap-6" />
             <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
               <Button variant="default" className="bg-slate-900 text-white hover:bg-slate-800 rounded-full px-6">
                 Book a Call
@@ -75,17 +89,17 @@ export default function Home() {
           </div>
 
           {/* Mobile Nav */}
-          <div className="md:hidden flex items-center gap-4">
+          <div className="lg:hidden flex items-center gap-4">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Open navigation menu">
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <SheetTitle className="text-left mb-8">Menu</SheetTitle>
                 <div className="flex flex-col gap-6 mt-8">
-                  <NavLinks className="flex flex-col gap-6 text-lg font-medium text-slate-600" />
+                  <NavLinks className="flex flex-col gap-6 text-lg font-medium text-slate-600" mobile />
                   <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-4">
                     <Button className="w-full bg-slate-900 text-white hover:bg-slate-800 rounded-full h-12">
                       Book a Call
@@ -260,6 +274,56 @@ export default function Home() {
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Speaking Engagements Section */}
+        <section id="speaking" className="py-24 border-t border-slate-100">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
+              <div>
+                <h2 className="text-4xl font-bold tracking-tight mb-4">Speaking Engagements</h2>
+                <p className="text-2xl font-semibold text-slate-900 mb-6">Inspiring growth. Empowering possibilities.</p>
+                <div className="space-y-5 text-lg text-slate-600 leading-relaxed">
+                  <p>
+                    I welcome opportunities to speak with organizations, community groups, professional networks and educational institutions about the skills and mindsets that help people thrive in their careers and lives.
+                  </p>
+                  <p>
+                    Drawing on my experience as an executive leader, former employment and social justice lawyer, career counsellor and ICF-credentialed coach, I bring practical insights and authentic conversations to talks, interactive workshops and panel discussions.
+                  </p>
+                </div>
+                <h3 className="text-xl font-bold mt-8 mb-4">Speaking topics</h3>
+                <ul className="grid gap-3 sm:grid-cols-2 text-slate-600 mb-8">
+                  {[
+                    "Coaching skills and powerful conversations",
+                    "Career growth and navigating transitions",
+                    "Navigating the Canadian job market for newcomers",
+                    "Building resilience and confidence",
+                    "Leadership and personal development",
+                    "Thriving in the Canadian workplace",
+                  ].map(topic => (
+                    <li className="flex items-start gap-3" key={topic}>
+                      <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-slate-500 shrink-0" aria-hidden="true" />
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-slate-600 leading-relaxed mb-6">Each engagement can be tailored to your audience and goals. Let&apos;s explore how I can contribute to your next event.</p>
+                <Button asChild size="lg" className="bg-slate-900 text-white hover:bg-slate-800 rounded-full px-8 h-14 text-base">
+                  <a href="mailto:jordanalaporte@gmail.com?subject=Speaking%20Engagement%20Inquiry">Inquire About Speaking</a>
+                </Button>
+              </div>
+              <div className="w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0">
+                <Image
+                  src="/images/jordana-speaking.webp"
+                  alt="Jordana Laporte speaking to an audience at a lectern"
+                  width={1049}
+                  height={1500}
+                  sizes="(max-width: 640px) calc(100vw - 48px), 440px"
+                  className="w-full h-auto rounded-2xl shadow-xl"
+                />
+              </div>
             </div>
           </div>
         </section>

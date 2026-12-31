@@ -8,12 +8,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Jordana Laporte | Career & Life Coach Toronto",
-  description: "Career and life coaching with Jordana Laporte, ICF-credentialed coach in Toronto. Gain clarity, build confidence and achieve meaningful personal and professional growth.",
-  keywords: ["career and life coach Toronto", "career coaching services Toronto", "Toronto life coach", "personal growth coaching", "professional development coaching", "career transition coach Toronto", "life coach for career change", "career change guidance"],
+  title: "Jordana Laporte | Career & Life Coach and Speaker | Toronto",
+  description: "Jordana Laporte is an ICF-credentialed career and life coach and speaker in Toronto, offering coaching, workshops and talks on career growth, resilience and personal development.",
+  keywords: ["career and life coach Toronto", "career coaching services Toronto", "Toronto life coach", "personal growth coaching", "professional development coaching", "career transition coach Toronto", "life coach for career change", "career change guidance", "Toronto speaker", "coaching skills workshops", "Canadian job market for newcomers", "resilience speaker"],
   openGraph: {
-    title: "Jordana Laporte | Career & Life Coach Toronto",
-    description: "Expand your possibilities. Define your own success. Career and life coaching for meaningful personal and professional growth.",
+    title: "Jordana Laporte | Career & Life Coach and Speaker | Toronto",
+    description: "Expand your possibilities. Career and life coaching, speaking engagements and workshops for meaningful personal and professional growth.",
     url: "https://jordanalaporte.com",
     siteName: "Jordana Laporte Coaching",
     images: [
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jordana Laporte | Career & Life Coach Toronto",
-    description: "Gain clarity, build confidence and create meaningful personal and professional growth with Jordana Laporte.",
+    title: "Jordana Laporte | Career & Life Coach and Speaker | Toronto",
+    description: "Career and life coaching, speaking engagements and workshops with Jordana Laporte.",
     images: ["/images/hero-bg.png"],
   },
   robots: {
