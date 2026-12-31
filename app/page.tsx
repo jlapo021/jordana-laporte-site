@@ -294,7 +294,7 @@ export default function Home() {
                   </p>
                 </div>
                 <h3 className="text-xl font-bold mt-8 mb-4">Speaking topics</h3>
-                <ul className="grid gap-3 sm:grid-cols-2 text-slate-600 mb-8">
+                <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2 list-none mb-8">
                   {[
                     "Coaching skills and powerful conversations",
                     "Career growth and navigating transitions",
@@ -303,9 +303,8 @@ export default function Home() {
                     "Leadership and personal development",
                     "Thriving in the Canadian workplace",
                   ].map(topic => (
-                    <li className="flex items-start gap-3" key={topic}>
-                      <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-slate-500 shrink-0" aria-hidden="true" />
-                      <span>{topic}</span>
+                    <li className="flex min-h-[60px] sm:min-h-[76px] items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-center font-medium leading-snug text-slate-700" key={topic}>
+                      {topic}
                     </li>
                   ))}
                 </ul>
