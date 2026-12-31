@@ -69,11 +69,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
           <div className="flex items-center">
             <Image 
-              src="/images/logo.png" 
-              alt="Jordana Laporte Coaching - Career & Life Coach Toronto" 
-              width={180} 
-              height={90} 
-              className="object-contain"
+              src="/images/jordana-laporte-logo.png"
+              alt="Jordana Laporte – Coaching & Speaking"
+              width={2172}
+              height={724}
+              className="h-auto w-[220px] sm:w-[280px] lg:w-[300px] xl:w-[340px] object-contain"
               priority
             />
           </div>
@@ -431,7 +431,7 @@ export default function Home() {
       <footer className="py-12 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex items-center">
-            <Image src="/images/logo.png" alt="Jordana Laporte Coaching Logo" width={120} height={60} className="object-contain" />
+            <Image src="/images/jordana-laporte-logo.png" alt="Jordana Laporte – Coaching & Speaking" width={2172} height={724} className="h-auto w-[280px] max-w-full object-contain" />
           </div>
           <div className="flex flex-col items-center md:items-end gap-4">
             <div className="flex gap-8 text-sm text-slate-500">
