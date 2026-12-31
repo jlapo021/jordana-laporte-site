@@ -355,9 +355,9 @@ export default function Home() {
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
-                <AccordionTrigger>Do you offer coaching services in Toronto?</AccordionTrigger>
+                <AccordionTrigger>Where do you offer coaching services?</AccordionTrigger>
                 <AccordionContent>
-                  Yes, I am a Toronto-based coach offering both in-person (where applicable) and virtual coaching sessions to clients across the Greater Toronto Area and beyond.
+                  While I offer in-person coaching sessions in Toronto, my coaching services are available to clients worldwide through virtual sessions.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-4">
