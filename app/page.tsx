@@ -3,12 +3,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { 
-  CheckCircle2, 
+  Compass,
+  Mountain,
+  TrendingUp,
+  Sprout,
+  HeartHandshake,
+  Target,
   ArrowRight, 
   Calendar, 
   Briefcase, 
   MessageSquare,
-  Star,
   FileText,
   UserRound,
   Menu
@@ -22,6 +26,7 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetClose,
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet";
@@ -34,13 +39,26 @@ import {
 export default function Home() {
   const bookingUrl = "https://koalendar.com/e/introductory-call-with-jordana";
 
-  const NavLinks = ({ className = "" }) => (
+  const navItems = [
+    { href: "#about", label: "About Me" },
+    { href: "#coaching", label: "Coaching" },
+    { href: "#speaking", label: "Speaking" },
+    { href: "#testimonials", label: "Testimonials" },
+    { href: "#faq", label: "FAQ" },
+    { href: "#contact", label: "Contact" },
+  ];
+
+  const NavLinks = ({ className = "", mobile = false }) => (
     <div className={className}>
-      <a href="#about" className="hover:text-slate-900 transition-colors">About Me</a>
-      <a href="#coaching" className="hover:text-slate-900 transition-colors">Coaching Services</a>
-      <a href="#testimonials" className="hover:text-slate-900 transition-colors">Testimonials</a>
-      <a href="#faq" className="hover:text-slate-900 transition-colors">FAQ</a>
-      <a href="#contact" className="hover:text-slate-900 transition-colors">Contact</a>
+      {navItems.map(({ href, label }) =>
+        mobile ? (
+          <SheetClose asChild key={href}>
+            <a href={href} className="hover:text-slate-900 transition-colors">{label}</a>
+          </SheetClose>
+        ) : (
+          <a key={href} href={href} className="hover:text-slate-900 transition-colors whitespace-nowrap">{label}</a>
+        )
+      )}
     </div>
   );
 
@@ -52,7 +70,7 @@ export default function Home() {
           <div className="flex items-center">
             <Image 
               src="/images/logo.png" 
-              alt="Jordana Laporte Coaching - Career Transition Coach Toronto" 
+              alt="Jordana Laporte Coaching - Career & Life Coach Toronto" 
               width={180} 
               height={90} 
               className="object-contain"
@@ -61,8 +79,8 @@ export default function Home() {
           </div>
           
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-            <NavLinks className="flex items-center gap-8" />
+          <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+            <NavLinks className="flex items-center gap-6" />
             <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
               <Button variant="default" className="bg-slate-900 text-white hover:bg-slate-800 rounded-full px-6">
                 Book a Call
@@ -71,17 +89,17 @@ export default function Home() {
           </div>
 
           {/* Mobile Nav */}
-          <div className="md:hidden flex items-center gap-4">
+          <div className="lg:hidden flex items-center gap-4">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Open navigation menu">
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <SheetTitle className="text-left mb-8">Menu</SheetTitle>
                 <div className="flex flex-col gap-6 mt-8">
-                  <NavLinks className="flex flex-col gap-6 text-lg font-medium text-slate-600" />
+                  <NavLinks className="flex flex-col gap-6 text-lg font-medium text-slate-600" mobile />
                   <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-4">
                     <Button className="w-full bg-slate-900 text-white hover:bg-slate-800 rounded-full h-12">
                       Book a Call
@@ -100,7 +118,7 @@ export default function Home() {
           <div className="absolute inset-0 -z-10 opacity-40">
             <Image 
               src="/images/hero-bg.png" 
-              alt="Career Transition Coaching Toronto Background" 
+              alt="" 
               fill 
               className="object-cover brightness-[1.05] saturate-[1.1]"
               priority
@@ -109,10 +127,11 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="max-w-3xl">
               <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 mb-8 leading-[1.1]">
-                Your Trusted <span className="text-slate-500">Career Transition Coach</span> in Toronto.
+                <span className="text-slate-500">Career &amp; Life Coach</span> in Toronto.
               </h1>
+              <p className="text-2xl font-semibold text-slate-900 mb-5">Expand your possibilities. Define your own success.</p>
               <p className="text-xl text-slate-600 mb-10 leading-relaxed max-w-2xl">
-                As a dedicated Career and Life Transitions Coach, I help professionals gain clarity, create actionable strategies, and navigate significant changes in a way that aligns with their true values and goals.
+                As a Career &amp; Life Coach, I partner with you to gain clarity, build confidence and create meaningful personal and professional growth. Whether you are navigating challenges, pursuing new goals or simply curious about what is possible, coaching can help you define success on your own terms.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
@@ -138,7 +157,7 @@ export default function Home() {
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
                 <Image 
                   src="/images/main-photo.jpg" 
-                  alt="Jordana Laporte - Toronto Life Coach for Career Change" 
+                  alt="Jordana Laporte - Toronto Career & Life Coach" 
                   fill 
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -157,13 +176,13 @@ export default function Home() {
                 </div>
                 <div className="space-y-6 text-lg text-slate-600 leading-relaxed">
                   <p>
-                    {"I am an Associate Certified Coach credentialed with the International Coaching Federation. I'm passionate about partnering with you to facilitate the creation and achievement of your personal or professional goals through expert life coaching for career change."}
+                    {"I am an Associate Certified Coach credentialed with the International Coaching Federation. I am passionate about partnering with you to explore what matters most, recognize your strengths and pursue meaningful personal and professional goals."}
                   </p>
                   <p>
-                    {"By trade, I have been a compassionate employment and social justice lawyer, empathetic career counsellor and dedicated human resources professional. I specialize in career and personal transitions, helping you navigate the complexities of professional growth."}
+                    {"By trade, I have been a compassionate employment and social justice lawyer, an empathetic career counsellor and a dedicated human resources professional and executive leader. My diverse experience brings a unique perspective to the coaching partnership, while recognizing that you are the expert in your own life."}
                   </p>
                   <p>
-                    {"I have pivoted several times to craft my professional path and maintain a balance with my personal values and would love to help you do the same as your Toronto-based life transitions coach."}
+                    {"I have pivoted several times to craft my professional path and align it with my personal values. I believe growth is possible at every stage of life, whether you are navigating a change or simply looking to become more intentional about how you live and work."}
                   </p>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-6 mt-10">
@@ -195,10 +214,14 @@ export default function Home() {
         <section id="coaching" className="py-24">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-4xl font-bold mb-6">Professional Career Coaching Services in Toronto</h2>
-              <p className="text-lg text-slate-600 mb-8">
-                {"Coaching is a transformative process that empowers you to navigate life and career transitions with clarity, confidence, and purpose."}
-              </p>
+              <h2 className="text-4xl font-bold mb-6">Career &amp; Life Coaching</h2>
+              <p className="text-2xl font-semibold text-slate-900 mb-6">Unlock your potential. Create success on your own terms.</p>
+              <div className="space-y-4 text-lg text-slate-600 leading-relaxed mb-8">
+                <p>{"Coaching isn't just about navigating change — it's about discovering what's possible."}</p>
+                <p>Whether you are looking to advance your career, build confidence, overcome personal or professional challenges, strengthen relationships or create a more fulfilling life, coaching provides the space to explore what matters most to you.</p>
+                <p>As your coach, I partner with you in a supportive, authentic and non-judgmental environment where you can explore new perspectives, challenge limiting beliefs, recognize your strengths and turn your aspirations into meaningful action.</p>
+                <p>You do not need to be at a crossroads or have all the answers to benefit from coaching. Together, we will explore what success means to you and empower you to pursue it with clarity, confidence and purpose.</p>
+              </div>
               <a 
                 href="/documents/what-exactly-is-coaching.pdf" 
                 target="_blank" 
@@ -208,32 +231,99 @@ export default function Home() {
                 Download: What Exactly is Coaching? (PDF Guide)
               </a>
             </div>
-            <div className="grid md:grid-cols-3 gap-8">
+            <h3 className="text-2xl font-bold text-center mb-3">Six areas of growth</h3>
+            <p className="text-center text-slate-600 max-w-2xl mx-auto mb-8">These are just some of the possibilities we can explore together. You decide what matters most in your coaching journey.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
                 {
-                  title: "Clarify Your Vision",
-                  description: "Define what success looks like for you and create a clear roadmap to achieve it. Ideal for mid-career professionals seeking a new direction.",
-                  icon: <Star className="h-6 w-6" />
+                  title: "Gain Clarity",
+                  description: "Discover what truly matters to you, explore possibilities and make intentional decisions aligned with your values.",
+                  icon: <Compass className="h-6 w-6" aria-hidden="true" />
                 },
                 {
                   title: "Build Confidence",
-                  description: "Identify your strengths, uncover passions, and shift limiting beliefs. Overcome the self-doubt that often accompanies a career change.",
-                  icon: <CheckCircle2 className="h-6 w-6" />
+                  description: "Recognize your strengths, challenge self-doubt and develop greater trust in your abilities.",
+                  icon: <Mountain className="h-6 w-6" aria-hidden="true" />
                 },
                 {
-                  title: "Navigate Change",
-                  description: "Manage transitions with resilience and trust in your own capabilities. Expert guidance for navigating life's significant shifts.",
-                  icon: <ArrowRight className="h-6 w-6" />
+                  title: "Advance Your Career",
+                  description: "Explore professional opportunities, develop your leadership capabilities and define success on your own terms.",
+                  icon: <TrendingUp className="h-6 w-6" aria-hidden="true" />
+                },
+                {
+                  title: "Cultivate Personal Growth",
+                  description: "Develop greater self-awareness, break through limiting beliefs and build habits that support your aspirations.",
+                  icon: <Sprout className="h-6 w-6" aria-hidden="true" />
+                },
+                {
+                  title: "Create Balance & Fulfillment",
+                  description: "Strengthen relationships, establish meaningful boundaries and create greater alignment between your personal and professional life.",
+                  icon: <HeartHandshake className="h-6 w-6" aria-hidden="true" />
+                },
+                {
+                  title: "Turn Aspirations into Action",
+                  description: "Overcome obstacles, establish meaningful goals and create sustainable progress through intentional action and accountability.",
+                  icon: <Target className="h-6 w-6" aria-hidden="true" />
                 }
               ].map((service, i) => (
                 <Card key={i} className="border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                   <CardContent className="pt-8">
                     <div className="mb-6 text-slate-900">{service.icon}</div>
-                    <h3 className="text-xl font-bold mb-3">{service.title}</h3>
+                    <h4 className="text-xl font-bold mb-3">{service.title}</h4>
                     <p className="text-slate-600 leading-relaxed">{service.description}</p>
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Speaking Engagements Section */}
+        <section id="speaking" className="py-24 border-t border-slate-100">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
+              <div>
+                <h2 className="text-4xl font-bold tracking-tight mb-4">Speaking Engagements</h2>
+                <p className="text-2xl font-semibold text-slate-900 mb-6">Inspiring growth. Empowering possibilities.</p>
+                <div className="space-y-5 text-lg text-slate-600 leading-relaxed">
+                  <p>
+                    I welcome opportunities to speak with organizations, community groups, professional networks and educational institutions about the skills and mindsets that help people thrive in their careers and lives.
+                  </p>
+                  <p>
+                    Drawing on my experience as an executive leader, former employment and social justice lawyer, career counsellor and ICF-credentialed coach, I bring practical insights and authentic conversations to talks, interactive workshops and panel discussions.
+                  </p>
+                </div>
+                <h3 className="text-xl font-bold mt-8 mb-4">Speaking topics</h3>
+                <ul className="grid gap-3 sm:grid-cols-2 text-slate-600 mb-8">
+                  {[
+                    "Coaching skills and powerful conversations",
+                    "Career growth and navigating transitions",
+                    "Navigating the Canadian job market for newcomers",
+                    "Building resilience and confidence",
+                    "Leadership and personal development",
+                    "Thriving in the Canadian workplace",
+                  ].map(topic => (
+                    <li className="flex items-start gap-3" key={topic}>
+                      <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-slate-500 shrink-0" aria-hidden="true" />
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-slate-600 leading-relaxed mb-6">Each engagement can be tailored to your audience and goals. Let&apos;s explore how I can contribute to your next event.</p>
+                <Button asChild size="lg" className="bg-slate-900 text-white hover:bg-slate-800 rounded-full px-8 h-14 text-base">
+                  <a href="mailto:jordanalaporte@gmail.com?subject=Speaking%20Engagement%20Inquiry">Inquire About Speaking</a>
+                </Button>
+              </div>
+              <div className="w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0">
+                <Image
+                  src="/images/jordana-speaking.webp"
+                  alt="Jordana Laporte speaking to an audience at a lectern"
+                  width={1049}
+                  height={1500}
+                  sizes="(max-width: 640px) calc(100vw - 48px), 440px"
+                  className="w-full h-auto rounded-2xl shadow-xl"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -243,19 +333,25 @@ export default function Home() {
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
-              <p className="text-slate-600">Common questions about career transition coaching and life coaching in Toronto.</p>
+              <p className="text-slate-600">Common questions about career and life coaching, personal growth and professional development.</p>
             </div>
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="item-1">
-                <AccordionTrigger>What is a career transition coach?</AccordionTrigger>
+                <AccordionTrigger>What is career and life coaching?</AccordionTrigger>
                 <AccordionContent>
-                  A career transition coach helps professionals navigate the process of changing careers, advancing in their current field, or returning to the workforce. They provide guidance on strategy, confidence-building, and actionable steps.
+                  Career and life coaching is a collaborative partnership that helps you explore your goals, develop self-awareness, build confidence and identify meaningful actions in any area of your personal or professional life. You set the agenda.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-2">
                 <AccordionTrigger>How can a life coach help with a career change?</AccordionTrigger>
                 <AccordionContent>
-                  A life coach for career change focuses on the intersection of your personal values and professional goals. They help you identify what truly matters to you, ensuring your next career move aligns with your overall life vision.
+                  Career transition coaching is one way we can work together. Whether you are changing careers, considering your next move, developing as a leader or growing in your current role, coaching can help you explore options and align your decisions with your values.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-growth">
+                <AccordionTrigger>Do I need to be going through a major change to benefit from coaching?</AccordionTrigger>
+                <AccordionContent>
+                  Not at all. Coaching can support anyone who wants to grow, gain clarity, build confidence, make more intentional decisions or explore new possibilities. You can bring any personal or professional goal to the conversation.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
@@ -267,7 +363,7 @@ export default function Home() {
               <AccordionItem value="item-4">
                 <AccordionTrigger>What should I expect from an introductory call?</AccordionTrigger>
                 <AccordionContent>
-                  The introductory call is a free 30-minute consultation where we discuss your goals, challenges, and how my coaching approach can support your specific transition.
+                  The introductory call is a free 30-minute consultation where we discuss your goals or what you would like to explore, and whether my coaching approach is a good fit for you.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -312,9 +408,9 @@ export default function Home() {
         {/* Contact/CTA Section */}
         <section id="contact" className="py-24">
           <div className="max-w-4xl mx-auto px-6 text-center">
-            <h2 className="text-4xl font-bold mb-8">Ready to take the next step in your career?</h2>
+            <h2 className="text-4xl font-bold mb-8">Ready to explore what is possible?</h2>
             <p className="text-xl text-slate-600 mb-12">
-              {"Let's partner together to facilitate the creation and achievement of your personal or professional goals."}
+              {"Let's explore what matters most to you and take meaningful steps toward the career and life you want."}
             </p>
             <div className="inline-flex flex-col items-center gap-6">
               <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
